@@ -1,27 +1,30 @@
+require('dotenv').config();
+const express = require('express');
+const cors = require('cors');
+const connectDB = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
+const policyRoutes = require('./routes/policyRoutes');
 
-//require -> import a module
-const express = require("express");
-const dotenv = require("dotenv");
-const connectDB = require("./config/db");
-//create an express app
-dotenv.config();
-
-const app = express(); 
-
+const app = express();
+app.use(cors());
 app.use(express.json());
 
+app.get('/', (req, res) => res.send('Data Retention API is running'));
+app.use('/api/auth', authRoutes);
+app.use('/api/policies', policyRoutes);
 
-app.get('/health',(req, res) => {
-    res.send('Server is up and running healthy');
+// Handles unexpected errors
+app.use((err, req, res, next) => {
+    console.error(err.message);
+    const status = err.status || 500;
+    res.status(status).json({ message: status === 500 ? 'Server error' : err.message });
 });
 
-const PORT = process.env.PORT || 3000; 
+const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-    await connectDB();
-    app.listen(PORT, () => {
-        console.log(`Server is running on port ${PORT}`);
+connectDB()
+    .then(() => app.listen(PORT, () => console.log(`Server running on port ${PORT}`)))
+    .catch((err) => {
+        console.error('Database connection failed:', err.message);
+        process.exit(1);
     });
-}
-
-startServer();
