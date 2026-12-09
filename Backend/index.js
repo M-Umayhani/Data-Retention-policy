@@ -5,6 +5,7 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const policyRoutes = require('./routes/policyRoutes');
 const recordRoutes = require('./routes/recordRoutes');
+const reportRoutes = require('./routes/reportRoutes');
 const { startArchiveJob } = require('./services/archiveService');
 
 const app = express();
@@ -15,6 +16,7 @@ app.get('/', (req, res) => res.send('Data Retention API is running'));
 app.use('/api/auth', authRoutes);
 app.use('/api/policies', policyRoutes);
 app.use('/api/records', recordRoutes);
+app.use('/api/reports', reportRoutes);
 
 // Handles unexpected errors
 app.use((err, req, res, next) => {
