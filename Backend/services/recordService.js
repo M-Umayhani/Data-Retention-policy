@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 const Record = require('../models/Record');
 const RetentionPolicy = require('../models/RetentionPolicy');
 const { RECORD_STATUS } = require('../models/constants');
+const { archiveExpiredRecords } = require('./archiveService');
 
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const fail = (status, message) => Object.assign(new Error(message), { status });
@@ -32,6 +33,7 @@ const createRecord = async ({ title, content, category }, userId) => {
 };
 
 const getMyRecords = async (userId, status) => {
+    await archiveExpiredRecords(); // never show an expired record as ACTIVE
     const filter = { createdBy: userId };
     if (status) {
         if (!Object.values(RECORD_STATUS).includes(status)) {

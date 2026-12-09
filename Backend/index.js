@@ -9,7 +9,8 @@ const reportRoutes = require('./routes/reportRoutes');
 const { startArchiveJob } = require('./services/archiveService');
 
 const app = express();
-app.use(cors());
+// Set FRONTEND_URL in production to allow only your frontend
+app.use(cors(process.env.FRONTEND_URL ? { origin: process.env.FRONTEND_URL } : undefined));
 app.use(express.json());
 
 app.get('/', (req, res) => res.send('Data Retention API is running'));

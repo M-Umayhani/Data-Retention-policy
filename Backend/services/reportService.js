@@ -1,11 +1,15 @@
 const Record = require('../models/Record');
 const { RECORD_STATUS } = require('../models/constants');
+const { archiveExpiredRecords } = require('./archiveService');
 
 const DAY_IN_MS = 24 * 60 * 60 * 1000;
 const fail = (status, message) => Object.assign(new Error(message), { status });
 
 // Records of all users, with the owner's name and email
-const list = (filter, sort) => Record.find(filter).sort(sort).populate('createdBy', 'name email');
+const list = async (filter, sort) => {
+    await archiveExpiredRecords(); // never show an expired record as ACTIVE
+    return Record.find(filter).sort(sort).populate('createdBy', 'name email');
+};
 
 const getActiveRecords = () =>
     list({ status: RECORD_STATUS.ACTIVE, expiresAt: { $gt: new Date() } }, { expiresAt: 1 });
@@ -27,6 +31,7 @@ const getExpiringRecords = (daysText = '3') => {
 
 // Counts for the dashboard
 const getSummary = async () => {
+    await archiveExpiredRecords();
     const now = new Date();
     const soon = new Date(now.getTime() + 3 * DAY_IN_MS);
     const [active, archived, expiringSoon] = await Promise.all([
