@@ -5,6 +5,7 @@ const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const policyRoutes = require('./routes/policyRoutes');
 const recordRoutes = require('./routes/recordRoutes');
+const { startArchiveJob } = require('./services/archiveService');
 
 const app = express();
 app.use(cors());
@@ -25,7 +26,10 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 connectDB()
-    .then(() => app.listen(PORT, () => console.log(`Server running on port ${PORT}`)))
+    .then(() => {
+        startArchiveJob();
+        app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+    })
     .catch((err) => {
         console.error('Database connection failed:', err.message);
         process.exit(1);
