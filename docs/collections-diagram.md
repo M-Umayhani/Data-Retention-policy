@@ -29,57 +29,13 @@ Each collection answers one question the application must answer. If you removed
 ### How to read it
 
 - A box is a collection (UPPER CASE). Each row is `type, field name, key, note`.
-- A **dashed line** means reference: a field holds the `_id` of a document in another collection. Reading the other side needs a second query or a `$lookup`.
+- A line between two boxes is a relation, and its label says what happens: "creates" or "applies".
 - The symbols at the line ends are the counts: `||` exactly one, `o{` zero or more.
-- Each line's label starts with its type, such as `1:M`.
+- Every relation here is one-to-many (1:M): one user creates many policies and records, and one policy applies to many records.
 - `PK` = primary key (`_id`), `FK` = holds a reference, `UK` = unique index.
 
 ![Collections and relations of the retention system: users, retention_policies, records](collections-diagram.svg)
 
-The picture is the file `collections-diagram.svg` next to this page. Open it on its own and zoom in to read the field names.
-
-<details>
-<summary>Edit the diagram (Mermaid source)</summary>
-
-```mermaid
-erDiagram
-    USERS {
-        ObjectId _id PK
-        string name
-        string email UK "stored lowercase"
-        string passwordHash "BCrypt, never returned"
-        string role "USER, ADMIN"
-        date createdAt
-        date updatedAt
-    }
-    RETENTION_POLICIES {
-        ObjectId _id PK
-        string category UK "one policy per category"
-        int retentionDays "e.g. 7, 30"
-        ObjectId createdBy FK "users._id (ADMIN)"
-        date createdAt
-        date updatedAt
-    }
-    RECORDS {
-        ObjectId _id PK
-        string title
-        string content
-        string category
-        ObjectId policyId FK "retention_policies._id"
-        ObjectId createdBy FK "users._id (USER)"
-        string status "ACTIVE, ARCHIVED"
-        int retentionDays "copied from policy"
-        date createdAt "server time"
-        date expiresAt "createdAt + retentionDays"
-        date archivedAt "null while ACTIVE"
-        date updatedAt
-    }
-    USERS ||..o{ RECORDS : "1:M creates"
-    USERS ||..o{ RETENTION_POLICIES : "1:M defines"
-    RETENTION_POLICIES ||..o{ RECORDS : "1:M applies to"
-```
-
-</details>
 
 ## Every relation, one row each
 
