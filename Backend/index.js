@@ -7,6 +7,7 @@ const policyRoutes = require('./routes/policyRoutes');
 const recordRoutes = require('./routes/recordRoutes');
 const reportRoutes = require('./routes/reportRoutes');
 const { startArchiveJob } = require('./services/archiveService');
+const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
 // Set FRONTEND_URL in production to allow only your frontend
@@ -19,12 +20,8 @@ app.use('/api/policies', policyRoutes);
 app.use('/api/records', recordRoutes);
 app.use('/api/reports', reportRoutes);
 
-// Handles unexpected errors
-app.use((err, req, res, next) => {
-    console.error(err.message);
-    const status = err.status || 500;
-    res.status(status).json({ message: status === 500 ? 'Server error' : err.message });
-});
+app.use(notFound);
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
