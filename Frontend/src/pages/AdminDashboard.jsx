@@ -3,6 +3,7 @@ import { api } from '../api';
 import Navbar from '../components/Navbar';
 import PolicyForm from '../components/PolicyForm';
 import PolicyList from '../components/PolicyList';
+import AdminReports from '../components/AdminReports';
 
 export default function AdminDashboard() {
     const [policies, setPolicies] = useState([]);
@@ -28,6 +29,7 @@ export default function AdminDashboard() {
                 {error && <p className="error">{error}</p>}
                 <PolicyForm onCreated={loadPolicies} />
                 <PolicyList policies={policies} onChanged={loadPolicies} />
+                <AdminReports />
             </main>
         </>
     );
