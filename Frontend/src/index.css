@@ -11,3 +11,9 @@ button:disabled { opacity: .6; cursor: default; }
 .navbar span { margin-right: 12px; }
 .navbar button { background: #fff; color: #2e7d32; }
 .page { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+.box { background: #fff; padding: 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.1); margin-bottom: 16px; display: flex; flex-direction: column; gap: 8px; }
+.box h3 { margin: 0; }
+textarea, select { padding: 8px; border: 1px solid #bbb; border-radius: 4px; font-family: inherit; }
+.record { border-top: 1px solid #ddd; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.record p { margin: 0; }
+.tag { background: #e8f5e9; color: #2e7d32; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
