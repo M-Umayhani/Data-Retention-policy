@@ -1,0 +1,13 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+.card { max-width: 380px; margin: 60px auto; background: #fff; padding: 24px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+.card h1 { margin-top: 0; }
+form { display: flex; flex-direction: column; gap: 10px; }
+input:not([type=checkbox]) { padding: 8px; border: 1px solid #bbb; border-radius: 4px; }
+button { padding: 8px 14px; border: 0; border-radius: 4px; background: #2e7d32; color: #fff; cursor: pointer; }
+button:disabled { opacity: .6; cursor: default; }
+.error { color: #c62828; margin: 0; }
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 24px; background: #2e7d32; color: #fff; }
+.navbar h2 { margin: 0; }
+.navbar span { margin-right: 12px; }
+.navbar button { background: #fff; color: #2e7d32; }
+.page { max-width: 900px; margin: 24px auto; padding: 0 16px; }
