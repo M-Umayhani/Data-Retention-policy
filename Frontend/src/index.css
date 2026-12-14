@@ -17,3 +17,12 @@ textarea, select { padding: 8px; border: 1px solid #bbb; border-radius: 4px; fon
 .record { border-top: 1px solid #ddd; padding-top: 8px; display: flex; flex-direction: column; gap: 6px; }
 .record p { margin: 0; }
 .tag { background: #e8f5e9; color: #2e7d32; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+.stats { display: flex; gap: 12px; }
+.stats div { flex: 1; background: #e8f5e9; border-radius: 6px; padding: 10px; text-align: center; display: flex; flex-direction: column; }
+.stats b { font-size: 24px; color: #2e7d32; }
+.tabs { display: flex; gap: 6px; }
+.tabs button { background: #ddd; color: #222; }
+.tabs button.on { background: #2e7d32; color: #fff; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { border: 1px solid #ddd; padding: 6px; text-align: left; }
+th { background: #f0f0f0; }
